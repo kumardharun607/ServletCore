@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>Welcome home </h1>
+<h2 id="h2"></h2>
+<script type="text/javascript">
+/*
+let uid = parseInt(sessionStorage.getItem("userId"));
+let h2=document.getElementById("h2")
+        let params=new URLSearchParams(window.location.search)
+        console.log(params);
+        let userid=params.get("userId");
+        console.log(uid)
+        if(uid===userid)
+        {
+        	h2.innerHTML=uid
+        	
+        }
+        else{
+        	
+        	window.location.href="Login.html"
+        }
+        */
+        
+        let params=new URLSearchParams(window.location.search)
+        console.log(params);
+        let uid=params.get("userId");
+       
+
+        
+ 
+ async function abc()
+        {
+	 try{
+		 
+	 
+        	let data =await fetch("HomeHtml_Verify?userId="+uid)
+        	let jdata=await data.json()
+        	console.log(jdata)
+        	console.log(data)
+        	if(jdata.result)
+        		{
+        		let h2=document.getElementById("h2")
+        		h2.innerHTML=jdata.content
+        		}
+        	else{
+        		
+        		window.location.href="Login.html"
+        	}
+	 }catch(e)
+	 {
+		 console.log(e)
+		 window.location.href="Login.html"
+		 
+	 }
+        	
+        }
+abc()
+
+
+
+</script>
+</body>
+</html>

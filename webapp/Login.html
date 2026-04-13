@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div id="parent"></div>
+<input type="text" placeholder="Enter a Email" id="email">
+<input type="text" placeholder="Enter a password" id="password">
+<label>Remember Me</label>
+<input type="radio" name="rememberme" id="rememberme">
+
+<button onclick="abc()">Login</button>
+<script type="text/javascript">
+
+async function abc()
+{
+	let email=document.getElementById("email").value
+	let password=document.getElementById("password").value
+	let rememberme=document.getElementById("rememberme").checked
+	console.log(rememberme)
+	
+	
+	window.location.href="loginsession?email="+email+"&password="+password+"&remember_me="+rememberme
+	
+	/*	let result=await data.json()
+	
+	let parent=document.getElementById("parent")
+	parent.innerHTML=""
+	
+	if(result.result==="Invalid credentials")
+	{
+		
+			let h1=document.createElement("h1");
+			h1.innerHTML=result.result
+			parent.appendChild(h1)
+			
+		
+	}
+	
+		*/
+	
+	
+	
+	
+	}
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>

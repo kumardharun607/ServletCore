@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Send JSON to Servlet</h2>
+
+<input type="text" id="name" placeholder="Enter name">
+<input type="number" id="age" placeholder="Enter age">
+
+<button onclick="sendData()">Send</button>
+
+<script>
+
+    async function sendData()
+    {
+    	let user = {
+    	        name: document.getElementById("name").value,
+    	        age: document.getElementById("age").value
+    	    };
+    	
+    	let data=await fetch("fetch_data", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(user)
+        })
+    	console.log(data.status);
+    	let result=await data.json()
+    	 console.log(result);
+    	
+    }
+
+    
+
+</script>
+
+</body>
+</html>

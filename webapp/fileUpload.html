@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<form action="upload" method="post" enctype="multipart/form-data">
+<input id="1" type="text" name="uploadid" value="" placeholder="Enter Id">
+<input id="2" type="file" name="fileupload" placeholder="Upload your File">
+<button type="submit">Upload</button>
+</form>
+<hr>
+<form action="download" method="post">
+<input id="3" type="text" name="downloadid" value="" placeholder="Enter Id">
+<button type="submit">Download</button>
+</form>
+<hr>
+<input id="retriveid" type="text" name="retriveid" value="" placeholder="Enter Id">
+<button onclick="abc()">Retrive</button>
+
+<img alt="" src="" id="frame" height="500" width="600">
+<hr>
+<script type="text/javascript">
+
+async function abc()
+{
+	 let id = document.getElementById("retriveid").value;
+let data=await fetch("retrivefile?id="+id)
+let result=await data.blob()
+let url=URL.createObjectURL(result);
+let frame=document.getElementById("frame")
+frame.src=url
+console.log(url)
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>

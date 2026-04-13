@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script type="text/javascript">
+function check_prime()
+{
+	let n=document.getElementById("number").value;
+	
+	async function abc()
+	{
+		let result=await fetch("checkPrime?n="+n);
+		console.log(result);
+        console.log(result.status);
+        let data=await result.json();
+        let h1=document.createElement("h1");
+        let container=document.getElementsByClassName("containe")[0]
+        if(data.isPrime)
+    {
+        h1.innerHTML=data.msg;
+        container.append(h1)
+
+    }
+    else{
+        window.location.href="Check_num_prime_error.html?msg="+encodeURIComponent(data.msg)
+    }
+
+        
+        
+		
+	}abc();
+	
+	
+	
+	}
+
+
+
+
+
+
+
+
+
+</script>
+</head>
+<body>
+<input type="text" placeholder="Enter a number" name="n" value="" id="number">
+<button onclick="check_prime()">Check_Prime</button>
+<div class="containe"></div>
+
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<button onclick="abc()">click</button>
+<script type="text/javascript">
+async function abc()
+{
+	let obj={
+			  "data": {
+				    "users": {
+				      "user1": { "name": "A", "age": 20 },
+				      "user2": { "name": "B", "age": 21 },
+				      "user3": { "name": "C", "age": 22 }
+				    }
+				  }
+				}
+
+	let data=await fetch("RecieveServlet1",{
+		method:"POST",
+		headers:{"Content-Type":"application/json"},
+		body:JSON.stringify(obj)
+		
+		
+	})
+	console.log(data)
+	let result=await data.json()
+	console.log(result)
+	
+	
+	
+	
+	}
+
+
+
+
+
+
+
+</script>
+</body>
+</html>

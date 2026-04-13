@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+<button onclick="abc()">click</button>
+<script type="text/javascript">
+
+async function abc()
+{
+	
+	let obj={
+		  "users": [
+		    { "name": "A", "age": 20 },
+		    { "name": "B", "age": 21 },
+		    { "name": "C", "age": 22 }
+		  ]
+		}
+	
+	let data=fetch("RecieveData1",{
+		method:"POST",
+		headers:{"Content-Type":"application\json"},
+		body:JSON.stringify(obj)
+	}) 
+
+	
+	
+	
+	
+	}
+	abc();
+
+</script>
+
+</body>
+</html>
